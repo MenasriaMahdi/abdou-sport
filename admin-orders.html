@@ -1,0 +1,440 @@
+﻿<!DOCTYPE html><html lang="fr" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Commandes &amp; Statuts COD — Administration Abdou Sport</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E04F16',
+        'accent-hover': '#C43E0B',
+        'accent-soft': '#FFECE5',
+        'neutral-dark': '#0F1115',
+        'neutral-charcoal': '#1A1D24',
+        'neutral-muted': '#5B6271',
+        'neutral-border': '#E2E5E9',
+        'neutral-surface': '#F8F9FA',
+        'neutral-card': '#FFFFFF',
+        'success': '#1B8755',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0F1115',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F8F9FA',
+        'light-on-surface': '#0F1115',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1A1D24',
+        'light-surface-container': '#F1F3F5',
+        'light-on-surface-container': '#2B303A',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#0F1115',
+        'dark-surface': '#0F1115',
+        'dark-on-surface': '#F8F9FA',
+        'dark-surface-card': '#1A1D24',
+        'dark-on-surface-card': '#FFFFFF',
+        'dark-surface-container': '#232730',
+        'dark-on-surface-container': '#E2E5E9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-slide': '240ms',
+        'card-hover': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-neutral-surface text-light-on-surface font-body min-h-[1024px] flex antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ADMIN SIDEBAR (Verbatim from Admin shell) -->
+  <aside class="w-64 bg-neutral-dark text-white min-h-[1024px] flex flex-col justify-between border-r border-neutral-charcoal shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <div class="p-6 border-b border-neutral-charcoal flex items-center gap-3">
+        <div class="w-10 h-10 rounded-DEFAULT bg-accent text-white flex items-center justify-center font-display font-bold text-xl shadow-sm">
+          AS
+        </div>
+        <div>
+          <span class="font-headline text-headline-sm font-extrabold text-white block uppercase tracking-tight">Abdou <span class="text-accent">Sport</span></span>
+          <span class="font-label text-[10px] text-neutral-muted uppercase tracking-widest font-semibold block">Console Gérant</span>
+        </div>
+      </div>
+
+      <nav class="p-4 space-y-1.5 font-label text-label-md">
+        <a href="admin-dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Tableau de Bord</span>
+        </a>
+        <a href="admin-products.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span>Produits &amp; Stocks</span>
+        </a>
+        <a href="admin-orders.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT bg-neutral-charcoal text-white font-bold border-l-4 border-accent">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-accent">shopping_cart_checkout</span>
+            <span>Commandes</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-accent text-white text-[11px] font-bold">14</span>
+        </a>
+        <a href="admin-products.html?view=inventory" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">tune</span>
+          <span>Pointures &amp; Variantes</span>
+        </a>
+        <a href="admin-dashboard.html?tab=wilayas" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+          <span>Wilayas &amp; Tarifs COD</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-neutral-charcoal">
+      <a href="index.html" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-DEFAULT bg-white/10 hover:bg-white/20 text-white font-label text-label-sm font-semibold transition-colors">
+        <span class="material-symbols-outlined text-[16px]">storefront</span>
+        <span>Voir la Boutique Client</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN ADMIN CONTENT -->
+  <div class="flex-grow flex flex-col min-h-[1024px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    
+    <!-- TOP APP BAR -->
+    <header class="bg-white border-b border-neutral-border h-16 px-8 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-4">
+        <h1 class="font-headline text-headline-sm font-bold text-neutral-dark">Gestion des Commandes Clients &amp; Expéditions</h1>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-warning text-[12px] font-bold border border-amber-200">
+          14 en attente d&#39;appel
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-DEFAULT bg-neutral-dark hover:bg-accent text-white font-label text-label-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[16px]">print</span>
+          <span>Bordereaux de Livraison (PDF)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="p-8 space-y-8 flex-grow">
+      
+      <!-- STATUS FILTER TABS -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-neutral-border">
+        <button data-status="all" class="order-tab px-4 py-2 rounded-full bg-neutral-dark text-white font-label text-label-sm font-bold flex items-center gap-2 shadow-sm cursor-pointer transition-all">
+          <span>Toutes</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-white/20 text-[11px] tabular-nums">324</span>
+        </button>
+        <button data-status="confirm" class="order-tab px-4 py-2 rounded-full bg-white hover:bg-neutral-surface text-neutral-dark border border-neutral-border font-label text-label-sm font-medium flex items-center gap-2 cursor-pointer transition-all">
+          <span>À Confirmer au Téléphone</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-amber-200 text-warning text-[11px] tabular-nums">14</span>
+        </button>
+        <button data-status="prep" class="order-tab px-4 py-2 rounded-full bg-white hover:bg-neutral-surface text-neutral-dark border border-neutral-border font-label text-label-sm font-medium flex items-center gap-2 cursor-pointer transition-all">
+          <span>Préparation Atelier</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-neutral-surface text-[11px] tabular-nums">28</span>
+        </button>
+        <button data-status="delivery" class="order-tab px-4 py-2 rounded-full bg-white hover:bg-neutral-surface text-neutral-dark border border-neutral-border font-label text-label-sm font-medium flex items-center gap-2 cursor-pointer transition-all">
+          <span>En Cours de Livraison (58 Wilayas)</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-neutral-surface text-[11px] tabular-nums">86</span>
+        </button>
+        <button data-status="delivered" class="order-tab px-4 py-2 rounded-full bg-white hover:bg-neutral-surface text-neutral-dark border border-neutral-border font-label text-label-sm font-medium flex items-center gap-2 cursor-pointer transition-all">
+          <span>Livrées &amp; Encaissées (COD)</span>
+          <span class="px-1.5 py-0.2 rounded-full bg-neutral-surface text-[11px] tabular-nums">196</span>
+        </button>
+      </div>
+
+      <!-- MASTER-DETAIL SPLIT VIEW -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- ORDERS LIST (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-neutral-border p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-headline text-title-lg font-bold text-neutral-dark">Liste des Commandes Récentes</h3>
+            <span class="text-body-sm text-neutral-muted">Cliquez sur une commande pour la gérer</span>
+          </div>
+
+          <div class="space-y-3">
+            
+            <!-- ORDER CARD 1 (Selected) -->
+            <div data-status="confirm" data-order="9482" class="order-card p-4 rounded-lg border-2 border-accent bg-accent-soft/30 cursor-pointer shadow-sm transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline font-extrabold text-accent text-title-lg tabular-nums">#AS-9482</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-100 text-warning text-[11px] font-bold">À Confirmer</span>
+                </div>
+                <span class="text-[12px] text-neutral-muted tabular-nums">Aujourd&#39;hui, 11:20</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-neutral-dark text-body-md">Amine Saadi</h4>
+                  <span class="text-body-sm text-neutral-muted">16 - Alger (Hydra) • 0661 29 44 10</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-headline font-extrabold text-neutral-dark text-title-lg block tabular-nums">27 400 DZD</span>
+                  <span class="text-[11px] text-neutral-muted">2 Paires (Pt 42 &amp; 41)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ORDER CARD 2 -->
+            <div data-status="delivery" data-order="9481" class="order-card p-4 rounded-lg border border-neutral-border hover:border-neutral-dark bg-white cursor-pointer transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline font-bold text-neutral-dark text-title-lg tabular-nums">#AS-9481</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">En Expédition</span>
+                </div>
+                <span class="text-[12px] text-neutral-muted tabular-nums">Hier, 17:45</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-neutral-dark text-body-md">Yasmine Benkhelfa</h4>
+                  <span class="text-body-sm text-neutral-muted">31 - Oran (Akid Lotfi) • 0552 14 78 90</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-headline font-bold text-neutral-dark text-title-lg block tabular-nums">14 400 DZD</span>
+                  <span class="text-[11px] text-neutral-muted">1 Paire (Pt 38)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ORDER CARD 3 -->
+            <div data-status="delivered" data-order="9480" class="order-card p-4 rounded-lg border border-neutral-border hover:border-neutral-dark bg-white cursor-pointer transition-all">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline font-bold text-neutral-dark text-title-lg tabular-nums">#AS-9480</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-success text-[11px] font-bold">Livré &amp; Encaissé</span>
+                </div>
+                <span class="text-[12px] text-neutral-muted tabular-nums">15 Nov, 09:30</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-neutral-dark text-body-md">Redouane Meziane</h4>
+                  <span class="text-body-sm text-neutral-muted">25 - Constantine • 0770 88 12 34</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-headline font-bold text-neutral-dark text-title-lg block tabular-nums">20 400 DZD</span>
+                  <span class="text-[11px] text-neutral-muted">Bottine Chelsea (Pt 44)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ORDER DETAIL SHEET (5 cols) -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-neutral-border p-6 shadow-sm space-y-6 sticky top-24">
+          <div class="flex items-center justify-between pb-4 border-b border-neutral-border">
+            <div>
+              <span class="text-[11px] text-neutral-muted uppercase tracking-wider font-bold block">Fiche Commande</span>
+              <h3 class="font-headline text-headline-sm font-bold text-neutral-dark tabular-nums">#AS-9482</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <!-- Quick call button -->
+              <a href="tel:0661294410" class="px-3 py-1.5 rounded-DEFAULT bg-emerald-600 hover:bg-emerald-700 text-white font-label text-label-sm font-bold flex items-center gap-1 shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">call</span>
+                <span>Appeler Client</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Customer info -->
+          <div class="p-4 bg-neutral-surface rounded-DEFAULT border border-neutral-border/70 space-y-2 text-body-sm">
+            <div class="flex justify-between">
+              <span class="text-neutral-muted">Client :</span>
+              <strong class="text-neutral-dark">Amine Saadi</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-muted">Téléphone :</span>
+              <strong class="text-neutral-dark tabular-nums">0661 29 44 10</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-muted">Wilaya &amp; Commune :</span>
+              <strong class="text-neutral-dark">16 - Alger, Hydra</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-neutral-muted">Adresse :</span>
+              <span class="text-neutral-dark text-right font-medium">Cité des Pins, Bât. C</span>
+            </div>
+          </div>
+
+          <!-- Items Ordered -->
+          <div>
+            <h4 class="font-headline font-bold text-neutral-dark text-body-md mb-3">Articles &amp; Pointures :</h4>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-2 bg-neutral-surface rounded border border-neutral-border/60">
+                <img src="images/apex-pulse.jpg" alt="Sneaker" class="w-12 h-12 object-contain bg-white rounded p-1 border">
+                <div class="flex-grow">
+                  <span class="font-bold text-neutral-dark text-body-sm block">Apex Pulse Carbon Track</span>
+                  <span class="text-neutral-muted text-[11px]">Pointure : <strong>42</strong> • Qte: 1</span>
+                </div>
+                <span class="font-bold tabular-nums text-body-sm">14 500 DZD</span>
+              </div>
+              <div class="flex items-center gap-3 p-2 bg-neutral-surface rounded border border-neutral-border/60">
+                <img src="images/retro-court.jpg" alt="Court" class="w-12 h-12 object-contain bg-white rounded p-1 border">
+                <div class="flex-grow">
+                  <span class="font-bold text-neutral-dark text-body-sm block">Retro Court Minimaliste 94</span>
+                  <span class="text-neutral-muted text-[11px]">Pointure : <strong>41</strong> • Qte: 1</span>
+                </div>
+                <span class="font-bold tabular-nums text-body-sm">12 400 DZD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Financial breakdown -->
+          <div class="pt-3 border-t border-neutral-border space-y-1.5 text-body-sm">
+            <div class="flex justify-between text-neutral-muted">
+              <span>Sous-total articles :</span>
+              <span class="font-semibold tabular-nums text-neutral-dark">26 900 DZD</span>
+            </div>
+            <div class="flex justify-between text-neutral-muted">
+              <span>Livraison à domicile :</span>
+              <span class="font-semibold tabular-nums text-neutral-dark">500 DZD</span>
+            </div>
+            <div class="flex justify-between text-neutral-dark font-bold pt-2 border-t border-neutral-border text-title-lg">
+              <span>Montant à Encaisser (COD) :</span>
+              <span class="text-accent font-extrabold tabular-nums">27 400 DZD</span>
+            </div>
+          </div>
+
+          <!-- Status Update Action -->
+          <div class="pt-3 border-t border-neutral-border space-y-3">
+            <label class="block">
+              <span class="font-label text-label-sm font-bold text-neutral-dark block mb-1">Changer le Statut :</span>
+              <select class="w-full px-3 py-2 rounded-DEFAULT border border-neutral-border text-body-sm bg-white font-medium">
+                <option selected>1. Confirmé par Téléphone (Prêt pour Atelier)</option>
+                <option>2. Expédié au Transporteur</option>
+                <option>3. Livré &amp; Encaissé (Clôturé)</option>
+                <option>4. Annulé / Client Injoignable</option>
+              </select>
+            </label>
+
+            <button id="btn-update-order" type="button" class="w-full py-3 rounded-DEFAULT bg-neutral-dark hover:bg-neutral-charcoal text-white font-label text-label-md font-bold transition-colors cursor-pointer">
+              Mettre à Jour la Commande
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // URL param for pre-selected order
+    const orderParams = new URLSearchParams(window.location.search);
+    const selectedOrderId = orderParams.get('order');
+
+    // Filter tabs
+    const orderTabs = document.querySelectorAll('.order-tab');
+    const orderCards = document.querySelectorAll('.order-card');
+
+    orderTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        orderTabs.forEach(t => {
+          t.className = 'order-tab px-4 py-2 rounded-full bg-white hover:bg-neutral-surface text-neutral-dark border border-neutral-border font-label text-label-sm font-medium flex items-center gap-2 cursor-pointer transition-all';
+        });
+        tab.className = 'order-tab px-4 py-2 rounded-full bg-neutral-dark text-white font-label text-label-sm font-bold flex items-center gap-2 shadow-sm cursor-pointer transition-all';
+        
+        const status = tab.getAttribute('data-status');
+        orderCards.forEach(card => {
+          if (status === 'all' || card.getAttribute('data-status') === status) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Card selection
+    orderCards.forEach(card => {
+      card.addEventListener('click', () => {
+        orderCards.forEach(c => {
+          c.className = 'order-card p-4 rounded-lg border border-neutral-border hover:border-neutral-dark bg-white cursor-pointer transition-all';
+        });
+        card.className = 'order-card p-4 rounded-lg border-2 border-accent bg-accent-soft/30 cursor-pointer shadow-sm transition-all';
+      });
+    });
+
+    if (selectedOrderId) {
+      const match = document.querySelector(`.order-card[data-order="${selectedOrderId}"]`);
+      if (match) {
+        match.click();
+        match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // Update status button
+    document.getElementById('btn-update-order')?.addEventListener('click', () => {
+      alert('Statut de la commande mis à jour avec succès !');
+    });
+  </script>
+
+</body></html>

@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html><html lang="fr" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmation de Commande #AS-9482 — Abdou Sport</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E04F16',
+        'accent-hover': '#C43E0B',
+        'accent-soft': '#FFECE5',
+        'neutral-dark': '#0F1115',
+        'neutral-charcoal': '#1A1D24',
+        'neutral-muted': '#5B6271',
+        'neutral-border': '#E2E5E9',
+        'neutral-surface': '#F8F9FA',
+        'neutral-card': '#FFFFFF',
+        'success': '#1B8755',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0F1115',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F8F9FA',
+        'light-on-surface': '#0F1115',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1A1D24',
+        'light-surface-container': '#F1F3F5',
+        'light-on-surface-container': '#2B303A',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#0F1115',
+        'dark-surface': '#0F1115',
+        'dark-on-surface': '#F8F9FA',
+        'dark-surface-card': '#1A1D24',
+        'dark-on-surface-card': '#FFFFFF',
+        'dark-surface-container': '#232730',
+        'dark-on-surface-container': '#E2E5E9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-slide': '240ms',
+        'card-hover': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-neutral-surface text-light-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-neutral-border py-4">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-DEFAULT bg-neutral-dark text-white flex items-center justify-center font-display font-extrabold text-xl shadow-sm">
+          AS
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm font-extrabold tracking-tight text-neutral-dark uppercase leading-none">
+            Abdou <span class="text-accent">Sport</span>
+          </span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-neutral-muted font-bold mt-0.5">
+            Suivi de Commande
+          </span>
+        </div>
+      </a>
+      <a href="catalog.html" class="text-accent text-body-sm font-semibold hover:underline flex items-center gap-1">
+        Retour à la boutique <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 py-12 w-full">
+    
+    <!-- SUCCESS BANNER -->
+    <div class="bg-white rounded-xl border border-neutral-border p-8 shadow-sm text-center mb-8">
+      <div class="w-16 h-16 rounded-full bg-emerald-50 text-success mx-auto flex items-center justify-center mb-4">
+        <span class="material-symbols-outlined text-[36px]">check_circle</span>
+      </div>
+      <span class="font-label text-label-sm font-bold text-accent uppercase tracking-widest block mb-1">
+        COMMANDE ENREGISTRÉE AVEC SUCCÈS
+      </span>
+      <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg font-extrabold text-neutral-dark mb-2">
+        Merci pour votre confiance, Amine !
+      </h1>
+      <p class="text-neutral-muted text-body-md max-w-lg mx-auto mb-4">
+        Votre commande porte le numéro de référence <strong class="text-neutral-dark tabular-nums">#AS-9482</strong>. Notre service logistique prépare vos paires pour expédition.
+      </p>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-surface border border-neutral-border text-neutral-dark text-body-sm">
+        <span class="material-symbols-outlined text-accent text-[18px]">phone_in_talk</span>
+        <span>Confirmation téléphonique en cours au <strong>0661 29 44 10</strong></span>
+      </div>
+    </div>
+
+    <!-- TRACKING TIMELINE -->
+    <div class="bg-white rounded-xl border border-neutral-border p-6 sm:p-8 shadow-sm mb-8 space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-neutral-border">
+        <div>
+          <h2 class="font-headline text-title-lg font-bold text-neutral-dark">Chronologie de Livraison</h2>
+          <p class="text-neutral-muted text-body-sm">Transporteur : Yalidine Express • N° Colis : <strong class="text-neutral-dark tabular-nums">YAL-849201-ALG</strong></p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-50 text-warning text-label-sm font-bold border border-amber-200">
+          En préparation
+        </span>
+      </div>
+
+      <!-- TIMELINE STEPS -->
+      <div class="relative pl-6 border-l-2 border-neutral-border space-y-8 my-4 ml-3">
+        
+        <!-- STEP 1 (Done) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-success ring-4 ring-emerald-50"></span>
+          <div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-headline font-bold text-neutral-dark text-body-md">Commande Reçue</h4>
+              <span class="text-[12px] text-neutral-muted tabular-nums">17 Nov 2024 - 11:20</span>
+            </div>
+            <p class="text-body-sm text-neutral-muted">Enregistrée dans le système de gestion Abdou Sport.</p>
+          </div>
+        </div>
+
+        <!-- STEP 2 (Active) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-accent ring-4 ring-accent-soft animate-pulse"></span>
+          <div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-headline font-bold text-accent text-body-md">Préparation &amp; Contrôle Qualité</h4>
+              <span class="text-[12px] text-accent font-semibold">En cours</span>
+            </div>
+            <p class="text-body-sm text-neutral-muted">Vérification de la pointure 42 et de l&#39;état des semelles à l&#39;Atelier d&#39;Alger.</p>
+          </div>
+        </div>
+
+        <!-- STEP 3 (Pending) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-neutral-border"></span>
+          <div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-headline font-bold text-neutral-muted text-body-md">Expédié au Centre de Tri (Hub Alger)</h4>
+              <span class="text-[12px] text-neutral-muted">Prévu demain</span>
+            </div>
+            <p class="text-body-sm text-neutral-muted">Prise en charge par le chauffeur-livreur.</p>
+          </div>
+        </div>
+
+        <!-- STEP 4 (Pending) -->
+        <div class="relative">
+          <span class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-neutral-border"></span>
+          <div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-headline font-bold text-neutral-muted text-body-md">Livraison &amp; Règlement en Espèces</h4>
+              <span class="text-[12px] text-neutral-muted">Sous 24h-48h</span>
+            </div>
+            <p class="text-body-sm text-neutral-muted">Livraison à domicile, Cité des Pins, Hydra. Montant : 27 400 DZD.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY & DETAILS -->
+    <div class="bg-white rounded-xl border border-neutral-border p-6 shadow-sm">
+      <h3 class="font-headline text-title-lg font-bold text-neutral-dark mb-4 pb-3 border-b border-neutral-border">
+        Détails de la Commande
+      </h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-body-sm mb-6">
+        <div>
+          <span class="text-neutral-muted block mb-1 font-medium">Adresse de Livraison :</span>
+          <p class="font-semibold text-neutral-dark">
+            Amine Saadi<br>
+            Cité des Pins, Bâtiment C<br>
+            Hydra, 16 - Alger<br>
+            Tél : 0661 29 44 10
+          </p>
+        </div>
+        <div>
+          <span class="text-neutral-muted block mb-1 font-medium">Mode de Paiement &amp; Total :</span>
+          <p class="font-semibold text-neutral-dark">
+            Paiement en Espèces à la Livraison (COD)<br>
+            Sous-total : 26 900 DZD<br>
+            Frais de livraison : 500 DZD<br>
+            <span class="text-accent font-headline font-bold text-headline-sm block mt-1 tabular-nums">Total : 27 400 DZD</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4 pt-4 border-t border-neutral-border">
+        <a href="index.html" class="px-6 py-2.5 rounded-DEFAULT bg-neutral-dark hover:bg-neutral-charcoal text-white font-label text-label-md font-bold transition-colors">
+          Retour à l&#39;Accueil
+        </a>
+        <a href="admin-orders.html" class="px-6 py-2.5 rounded-DEFAULT bg-neutral-surface border border-neutral-border text-neutral-dark hover:bg-neutral-border font-label text-label-md font-medium transition-colors flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+          <span>Voir dans la Console Admin</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-neutral-border py-6 mt-16 text-center text-body-sm text-neutral-muted">
+    <p>© 2024 Abdou Sport SARL • 30 Ans d&#39;Expérience • Service Client : 0550 45 67 89</p>
+  </footer>
+
+
+
+</body></html>

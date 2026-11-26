@@ -1,0 +1,471 @@
+﻿<!DOCTYPE html><html lang="fr" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — Abdou Sport | Tableau de Bord E-Commerce</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E04F16',
+        'accent-hover': '#C43E0B',
+        'accent-soft': '#FFECE5',
+        'neutral-dark': '#0F1115',
+        'neutral-charcoal': '#1A1D24',
+        'neutral-muted': '#5B6271',
+        'neutral-border': '#E2E5E9',
+        'neutral-surface': '#F8F9FA',
+        'neutral-card': '#FFFFFF',
+        'success': '#1B8755',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0F1115',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#F8F9FA',
+        'light-on-surface': '#0F1115',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#1A1D24',
+        'light-surface-container': '#F1F3F5',
+        'light-on-surface-container': '#2B303A',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#0F1115',
+        'dark-surface': '#0F1115',
+        'dark-on-surface': '#F8F9FA',
+        'dark-surface-card': '#1A1D24',
+        'dark-on-surface-card': '#FFFFFF',
+        'dark-surface-container': '#232730',
+        'dark-on-surface-container': '#E2E5E9',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'drawer-slide': '240ms',
+        'card-hover': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-neutral-surface text-light-on-surface font-body min-h-[1024px] flex antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- ADMIN SIDEBAR (260px) -->
+  <aside class="w-64 bg-neutral-dark text-white min-h-[1024px] flex flex-col justify-between border-r border-neutral-charcoal shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-neutral-charcoal flex items-center gap-3">
+        <div class="w-10 h-10 rounded-DEFAULT bg-accent text-white flex items-center justify-center font-display font-bold text-xl shadow-sm">
+          AS
+        </div>
+        <div>
+          <span class="font-headline text-headline-sm font-extrabold text-white block uppercase tracking-tight">Abdou <span class="text-accent">Sport</span></span>
+          <span class="font-label text-[10px] text-neutral-muted uppercase tracking-widest font-semibold block">Console Gérant</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1.5 font-label text-label-md">
+        <a href="admin-dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-neutral-charcoal text-white font-bold border-l-4 border-accent">
+          <span class="material-symbols-outlined text-[20px] text-accent">dashboard</span>
+          <span>Tableau de Bord</span>
+        </a>
+        <a href="admin-products.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+          <span>Produits &amp; Stocks</span>
+        </a>
+        <a href="admin-orders.html" class="flex items-center justify-between px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+            <span>Commandes</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-accent text-white text-[11px] font-bold">14</span>
+        </a>
+        <a href="admin-products.html?view=inventory" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">tune</span>
+          <span>Pointures &amp; Variantes</span>
+        </a>
+        <a href="admin-dashboard.html?tab=wilayas" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+          <span>Wilayas &amp; Tarifs COD</span>
+        </a>
+        <a href="admin-dashboard.html?tab=promos" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-neutral-border hover:bg-neutral-charcoal hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-[20px]">loyalty</span>
+          <span>Campagnes &amp; Promos</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Store Front Switcher & Profile -->
+    <div class="p-4 border-t border-neutral-charcoal space-y-3">
+      <a href="index.html" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-DEFAULT bg-white/10 hover:bg-white/20 text-white font-label text-label-sm font-semibold transition-colors">
+        <span class="material-symbols-outlined text-[16px]">storefront</span>
+        <span>Voir la Boutique Client</span>
+      </a>
+
+      <div class="flex items-center gap-3 px-2 pt-2">
+        <div class="w-9 h-9 rounded-full bg-accent/20 border border-accent text-accent flex items-center justify-center font-bold">
+          AS
+        </div>
+        <div class="overflow-hidden">
+          <span class="block text-body-sm font-bold text-white truncate">Abdou El-Hadj</span>
+          <span class="block text-[11px] text-neutral-muted truncate">Direction Générale</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN ADMIN CONTENT -->
+  <div class="flex-grow flex flex-col min-h-[1024px] overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    
+    <!-- TOP APP BAR -->
+    <header class="bg-white border-b border-neutral-border h-16 px-8 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-4">
+        <h1 class="font-headline text-headline-sm font-bold text-neutral-dark">Aperçu Général des Performances</h1>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-success text-[12px] font-bold border border-emerald-200">
+          Système Opérationnel
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span class="text-body-sm text-neutral-muted">Dernière mise à jour : <strong>Aujourd&#39;hui, 11:45</strong></span>
+        <button class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-DEFAULT bg-neutral-dark hover:bg-accent text-white font-label text-label-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[16px]">file_download</span>
+          <span>Exporter Rapport</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="p-8 space-y-8 flex-grow">
+      
+      <!-- 1. KEY KPI METRIC CARDS (In realistic DZD) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Revenue Card -->
+        <article class="bg-white rounded-lg border border-neutral-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-neutral-muted uppercase tracking-wider font-semibold">Chiffre d&#39;Affaires (Mois)</span>
+            <span class="w-8 h-8 rounded bg-accent-soft text-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">payments</span>
+            </span>
+          </div>
+          <div class="font-headline text-headline-lg font-extrabold text-neutral-dark tabular-nums mb-1">
+            4 890 000 DZD
+          </div>
+          <div class="flex items-center gap-1 text-[13px] text-success font-semibold">
+            <span class="material-symbols-outlined text-[16px]">trending_up</span>
+            <span>+22.4%</span>
+            <span class="text-neutral-muted font-normal ml-1">vs mois précédent</span>
+          </div>
+        </article>
+
+        <!-- Total Orders Card -->
+        <article class="bg-white rounded-lg border border-neutral-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-neutral-muted uppercase tracking-wider font-semibold">Commandes Récentes</span>
+            <span class="w-8 h-8 rounded bg-blue-50 text-blue-600 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+            </span>
+          </div>
+          <div class="font-headline text-headline-lg font-extrabold text-neutral-dark tabular-nums mb-1">
+            324 Colis
+          </div>
+          <div class="flex items-center gap-1 text-[13px] text-success font-semibold">
+            <span class="material-symbols-outlined text-[16px]">trending_up</span>
+            <span>+14.8%</span>
+            <span class="text-neutral-muted font-normal ml-1">Taux de livraison 94%</span>
+          </div>
+        </article>
+
+        <!-- Pending COD Validation -->
+        <article class="bg-white rounded-lg border border-neutral-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-neutral-muted uppercase tracking-wider font-semibold">À Confirmer (Téléphone)</span>
+            <span class="w-8 h-8 rounded bg-amber-50 text-warning flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">phone_callback</span>
+            </span>
+          </div>
+          <div class="font-headline text-headline-lg font-extrabold text-neutral-dark tabular-nums mb-1">
+            18 Commandes
+          </div>
+          <div class="text-[13px] text-neutral-muted">
+            Délai d&#39;appel moyen : <strong>22 minutes</strong>
+          </div>
+        </article>
+
+        <!-- Stock Low Alert -->
+        <article class="bg-white rounded-lg border border-neutral-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-label text-label-sm text-neutral-muted uppercase tracking-wider font-semibold">Alertes Stock Pointure</span>
+            <span class="w-8 h-8 rounded bg-red-50 text-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">priority_high</span>
+            </span>
+          </div>
+          <div class="font-headline text-headline-lg font-extrabold text-error tabular-nums mb-1">
+            7 Modèles
+          </div>
+          <div class="text-[13px] text-error font-semibold">
+            Rupture imminente en taille 41 &amp; 42
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 2. SALES CHARTS & WILAYAS PERFORMANCE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Revenue Evolution (8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-neutral-border p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="font-headline text-title-lg font-bold text-neutral-dark">Évolution des Ventes Hebdomadaires</h3>
+              <p class="text-neutral-muted text-body-sm">Paiements validés au fur et à mesure des retours de caisse COD</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded bg-neutral-surface border border-neutral-border text-label-sm font-semibold text-neutral-dark">7 derniers jours</span>
+              <span class="px-3 py-1 rounded hover:bg-neutral-surface text-label-sm font-medium text-neutral-muted cursor-pointer">30 jours</span>
+            </div>
+          </div>
+
+          <!-- Stylized High-Fidelity SVG Bar Chart -->
+          <div class="h-64 flex items-end justify-between gap-4 pt-8 pb-4 border-b border-neutral-border">
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-neutral-muted">540k</span>
+              <div class="w-full bg-neutral-border hover:bg-accent rounded-t transition-colors h-36"></div>
+              <span class="text-[11px] font-medium text-neutral-muted">Sam</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-neutral-muted">680k</span>
+              <div class="w-full bg-neutral-border hover:bg-accent rounded-t transition-colors h-44"></div>
+              <span class="text-[11px] font-medium text-neutral-muted">Dim</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-neutral-muted">790k</span>
+              <div class="w-full bg-neutral-border hover:bg-accent rounded-t transition-colors h-48"></div>
+              <span class="text-[11px] font-medium text-neutral-muted">Lun</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-neutral-muted">620k</span>
+              <div class="w-full bg-neutral-border hover:bg-accent rounded-t transition-colors h-40"></div>
+              <span class="text-[11px] font-medium text-neutral-muted">Mar</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-neutral-muted">890k</span>
+              <div class="w-full bg-neutral-border hover:bg-accent rounded-t transition-colors h-52"></div>
+              <span class="text-[11px] font-medium text-neutral-muted">Mer</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-accent">1 050k</span>
+              <div class="w-full bg-accent rounded-t transition-colors h-56 shadow-md shadow-accent/20"></div>
+              <span class="text-[11px] font-bold text-accent">Jeu</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="text-[11px] font-bold tabular-nums text-neutral-muted">420k</span>
+              <div class="w-full bg-neutral-border hover:bg-accent rounded-t transition-colors h-28"></div>
+              <span class="text-[11px] font-medium text-neutral-muted">Ven</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-3 text-body-sm text-neutral-muted">
+            <span>Moyenne quotidienne : <strong>712 850 DZD</strong></span>
+            <span class="text-success font-semibold flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">verified</span> Encaissements transporteurs conformes
+            </span>
+          </div>
+        </div>
+
+        <!-- Wilayas Top Delivery (4 cols) -->
+        <div class="lg:col-span-4 bg-white rounded-xl border border-neutral-border p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-headline text-title-lg font-bold text-neutral-dark mb-1">Top Wilayas Livrées</h3>
+            <p class="text-neutral-muted text-body-sm mb-4">Volume des expéditions par région</p>
+
+            <div class="space-y-3.5">
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="font-bold text-neutral-dark">16 - Alger</span>
+                  <span class="font-bold tabular-nums">42% (136 paires)</span>
+                </div>
+                <div class="w-full h-2 rounded bg-neutral-surface overflow-hidden">
+                  <div class="h-full bg-neutral-dark rounded" style="width: 42%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="font-bold text-neutral-dark">31 - Oran</span>
+                  <span class="font-bold tabular-nums">24% (78 paires)</span>
+                </div>
+                <div class="w-full h-2 rounded bg-neutral-surface overflow-hidden">
+                  <div class="h-full bg-accent rounded" style="width: 24%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="font-bold text-neutral-dark">25 - Constantine</span>
+                  <span class="font-bold tabular-nums">16% (52 paires)</span>
+                </div>
+                <div class="w-full h-2 rounded bg-neutral-surface overflow-hidden">
+                  <div class="h-full bg-neutral-charcoal rounded" style="width: 16%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-body-sm mb-1">
+                  <span class="font-bold text-neutral-dark">19 - Sétif</span>
+                  <span class="font-bold tabular-nums">11% (35 paires)</span>
+                </div>
+                <div class="w-full h-2 rounded bg-neutral-surface overflow-hidden">
+                  <div class="h-full bg-neutral-muted rounded" style="width: 11%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-neutral-border mt-4 text-[12px] text-neutral-muted">
+            Tarifs configurés pour 58 Wilayas via convention Yalidine &amp; Procolis.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 3. RECENT ORDERS TABLE (Verbatim Table Component) -->
+      <div class="bg-white rounded-xl border border-neutral-border p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-neutral-border">
+          <div>
+            <h3 class="font-headline text-title-lg font-bold text-neutral-dark">Dernières Commandes Clients</h3>
+            <p class="text-neutral-muted text-body-sm">Flux en direct des achats en ligne avec confirmation d&#39;adresse</p>
+          </div>
+          <a href="admin-orders.html" class="px-4 py-2 rounded-DEFAULT bg-neutral-surface hover:bg-neutral-border text-neutral-dark font-label text-label-sm font-semibold transition-colors flex items-center gap-1">
+            <span>Toutes les Commandes</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-neutral-border bg-neutral-surface/60 text-neutral-muted font-label text-label-sm uppercase tracking-wider">
+                <th class="py-3 px-4">Réf.</th>
+                <th class="py-3 px-4">Client</th>
+                <th class="py-3 px-4">Wilaya</th>
+                <th class="py-3 px-4">Articles &amp; Pointures</th>
+                <th class="py-3 px-4">Montant Total</th>
+                <th class="py-3 px-4">Mode</th>
+                <th class="py-3 px-4">Statut</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-border text-body-sm text-neutral-dark">
+              <tr class="hover:bg-neutral-surface/40 transition-colors">
+                <td class="py-3.5 px-4 font-bold tabular-nums text-accent">#AS-9482</td>
+                <td class="py-3.5 px-4 font-semibold">Amine Saadi<br><span class="text-neutral-muted text-[11px]">0661 29 44 10</span></td>
+                <td class="py-3.5 px-4">16 - Alger (Hydra)</td>
+                <td class="py-3.5 px-4">Apex Carbon (42), Retro Court (41)</td>
+                <td class="py-3.5 px-4 font-bold tabular-nums">27 400 DZD</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-neutral-surface border border-neutral-border font-bold text-[11px]">COD</span></td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-amber-50 text-warning text-[12px] font-bold border border-amber-200">À Confirmer</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <a href="admin-orders.html?order=9482" class="p-1.5 text-neutral-dark hover:text-accent inline-block" title="Ouvrir la fiche"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-surface/40 transition-colors">
+                <td class="py-3.5 px-4 font-bold tabular-nums text-accent">#AS-9481</td>
+                <td class="py-3.5 px-4 font-semibold">Yasmine B.<br><span class="text-neutral-muted text-[11px]">0552 14 78 90</span></td>
+                <td class="py-3.5 px-4">31 - Oran (Akid Lotfi)</td>
+                <td class="py-3.5 px-4">Aero Nova Cloud (38)</td>
+                <td class="py-3.5 px-4 font-bold tabular-nums">14 400 DZD</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-neutral-surface border border-neutral-border font-bold text-[11px]">COD</span></td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[12px] font-bold border border-blue-200">En Expédition</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <a href="admin-orders.html?order=9481" class="p-1.5 text-neutral-dark hover:text-accent inline-block" title="Ouvrir la fiche"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+                </td>
+              </tr>
+              <tr class="hover:bg-neutral-surface/40 transition-colors">
+                <td class="py-3.5 px-4 font-bold tabular-nums text-accent">#AS-9480</td>
+                <td class="py-3.5 px-4 font-semibold">Redouane Meziane<br><span class="text-neutral-muted text-[11px]">0770 88 12 34</span></td>
+                <td class="py-3.5 px-4">25 - Constantine</td>
+                <td class="py-3.5 px-4">Bottine Chelsea Cuir (44)</td>
+                <td class="py-3.5 px-4 font-bold tabular-nums">20 400 DZD</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-neutral-surface border border-neutral-border font-bold text-[11px]">COD</span></td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-success text-[12px] font-bold border border-emerald-200">Livré &amp; Encaissé</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <a href="admin-orders.html?order=9480" class="p-1.5 text-neutral-dark hover:text-accent inline-block" title="Ouvrir la fiche"><span class="material-symbols-outlined text-[20px]">visibility</span></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+
+
+</body></html>
